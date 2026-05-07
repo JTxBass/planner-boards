@@ -1,0 +1,600 @@
+table 'Project Team'
+	isHidden
+	lineageTag: 7e2974bc-20f2-4915-b607-607aceafaed5
+
+	column 'Project Team'
+		dataType: string
+		isHidden
+		lineageTag: 94cf6ead-95d7-4a19-8ddc-a0704ef8f8e6
+		summarizeBy: none
+		sourceColumn: msdyn_projectteamid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project ID'
+		dataType: string
+		isHidden
+		lineageTag: 9bcd8eb5-0b6d-4369-b964-8980ada5d85f
+		summarizeBy: none
+		sourceColumn: msdyn_project
+
+		annotation SummarizationSetBy = Automatic
+
+	column project
+		dataType: string
+		lineageTag: addf8e7c-8be8-4b67-ad6e-13a47bc3dde2
+		summarizeBy: none
+		sourceColumn: msdyn_projectname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Position Name'
+		dataType: string
+		lineageTag: 5e83e8ff-7a60-43c3-9458-3977a5f2b539
+		summarizeBy: none
+		sourceColumn: msdyn_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bookable Resource'
+		dataType: string
+		lineageTag: fa6a7276-c4b1-4a0c-b672-13b10f6b2dda
+		summarizeBy: none
+		sourceColumn: msdyn_bookableresourceidname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: string
+		lineageTag: 3053d544-8571-46d5-a0fe-dc40e37243ff
+		summarizeBy: none
+		sourceColumn: msdyn_resourcecategoryname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Effort (Hours)'
+		dataType: double
+		lineageTag: a4e7de1a-8658-42ca-a406-431644a34087
+		summarizeBy: sum
+		sourceColumn: msdyn_effort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Completed (Hours)'
+		dataType: double
+		lineageTag: 8556bd24-0c11-43a1-8d9d-829d228bec83
+		summarizeBy: sum
+		sourceColumn: msdyn_effortcompleted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Remaining (Hours)'
+		dataType: double
+		lineageTag: 988d5a0c-2ff1-4953-a1fe-7673bab05df3
+		summarizeBy: sum
+		sourceColumn: msdyn_effortremaining
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Required Hours'
+		dataType: double
+		lineageTag: 1b843563-dacb-461c-b283-a1b152995e39
+		summarizeBy: sum
+		sourceColumn: msdyn_requiredhours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 055ec7ea-bf0c-4ce0-9f4c-aa7e779716e9
+		summarizeBy: none
+		sourceColumn: createdon
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdby
+		dataType: string
+		lineageTag: 0dc2839d-f64e-4f0a-ad57-ed22264e5d04
+		summarizeBy: none
+		sourceColumn: createdby
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0c7bf6c7-2791-4aa8-b1f4-dadc0606cace
+		summarizeBy: none
+		sourceColumn: modifiedon
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedby
+		dataType: string
+		lineageTag: d16e4830-517b-499f-aecc-c52962904668
+		summarizeBy: none
+		sourceColumn: modifiedby
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdonbehalfby
+		dataType: string
+		lineageTag: 188ff02a-52c0-4b1e-a832-47011a1ad317
+		summarizeBy: none
+		sourceColumn: createdonbehalfby
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedonbehalfby
+		dataType: string
+		lineageTag: 9be572c1-ae4d-4015-88e3-fcf4d6dacdb5
+		summarizeBy: none
+		sourceColumn: modifiedonbehalfby
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By'
+		dataType: string
+		lineageTag: 6e35f8f2-89a1-47c7-a979-518379964b6e
+		summarizeBy: none
+		sourceColumn: createdbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdbyyominame
+		dataType: string
+		lineageTag: b815b8e0-c031-44b7-a175-6c5980c069fb
+		summarizeBy: none
+		sourceColumn: createdbyyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By (Delegate)'
+		dataType: string
+		lineageTag: ac642222-98b0-4c57-9c2e-9826019a5419
+		summarizeBy: none
+		sourceColumn: createdonbehalfbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdonbehalfbyyominame
+		dataType: string
+		lineageTag: ac71165d-5737-4ead-a12c-643f6e918978
+		summarizeBy: none
+		sourceColumn: createdonbehalfbyyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By'
+		dataType: string
+		lineageTag: 82a158da-b8dc-40b9-a82f-3caa974f4226
+		summarizeBy: none
+		sourceColumn: modifiedbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedbyyominame
+		dataType: string
+		lineageTag: e934d8b5-5fb1-484a-917d-b7ec34419c73
+		summarizeBy: none
+		sourceColumn: modifiedbyyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By (Delegate)'
+		dataType: string
+		lineageTag: d3bce456-ea07-4ecc-990e-f0ee0eca21d4
+		summarizeBy: none
+		sourceColumn: modifiedonbehalfbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedonbehalfbyyominame
+		dataType: string
+		lineageTag: 79f54ed3-8741-4d43-b07a-a6543078f69f
+		summarizeBy: none
+		sourceColumn: modifiedonbehalfbyyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownerid
+		dataType: string
+		lineageTag: aa9b7c27-2359-45fa-910b-529fa8be5b9b
+		summarizeBy: none
+		sourceColumn: ownerid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: c560f814-0dcc-484c-b8af-ceadaa6bed6e
+		summarizeBy: none
+		sourceColumn: owneridname
+
+		annotation SummarizationSetBy = Automatic
+
+	column owneridyominame
+		dataType: string
+		lineageTag: adeb219f-4a17-46c0-8d12-0e819b10397f
+		summarizeBy: none
+		sourceColumn: owneridyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunit
+		dataType: string
+		lineageTag: 64597dcc-83f2-4f3c-bc86-7394cea4f07f
+		summarizeBy: none
+		sourceColumn: owningbusinessunit
+
+		annotation SummarizationSetBy = Automatic
+
+	column owninguser
+		dataType: string
+		lineageTag: 1835f0e2-c605-4d51-8ad1-b1666d6fc3fe
+		summarizeBy: none
+		sourceColumn: owninguser
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningteam
+		dataType: string
+		lineageTag: ae119b5b-b759-47fd-a6e8-9e223aabafd5
+		summarizeBy: none
+		sourceColumn: owningteam
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		lineageTag: 8013dfdb-fc5d-43a0-b19a-3db2a7e02e6e
+		summarizeBy: none
+		sourceColumn: owningbusinessunitname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: int64
+		formatString: 0
+		lineageTag: c0ddba84-c529-4a8b-ae2b-28d1a62516e6
+		summarizeBy: sum
+		sourceColumn: statecode
+
+		annotation SummarizationSetBy = Automatic
+
+	column statecodename
+		dataType: string
+		lineageTag: 2918802e-9be6-4248-a5e5-d4486d6364f3
+		summarizeBy: none
+		sourceColumn: statecodename
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Reason'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b458a4f-9764-4131-8cdf-146ede6dd984
+		summarizeBy: sum
+		sourceColumn: statuscode
+
+		annotation SummarizationSetBy = Automatic
+
+	column statuscodename
+		dataType: string
+		lineageTag: dbe6b9a8-0689-45a4-9152-dda3cedf5cac
+		summarizeBy: none
+		sourceColumn: statuscodename
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Import Sequence Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 80dea289-82d6-447c-aa7c-1901727560eb
+		summarizeBy: sum
+		sourceColumn: importsequencenumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Record Created On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 632ec696-6863-402d-8a11-0954cfe0cce6
+		summarizeBy: none
+		sourceColumn: overriddencreatedon
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Zone Rule Version Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: f7aef97c-d854-41d6-be58-f3d33e6437d7
+		summarizeBy: sum
+		sourceColumn: timezoneruleversionnumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UTC Conversion Time Zone Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: afc083f1-5198-451c-a973-5626f2e07d02
+		summarizeBy: count
+		sourceColumn: utcconversiontimezonecode
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_allocationmethod
+		dataType: int64
+		formatString: 0
+		lineageTag: 330e02d2-7de5-4f33-a2e7-9fda637840b2
+		summarizeBy: sum
+		sourceColumn: msdyn_allocationmethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Allocation method'
+		dataType: string
+		lineageTag: 579dd99b-fb9d-4960-a37b-6e69893889c3
+		summarizeBy: none
+		sourceColumn: msdyn_allocationmethodname
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_bookableresourceid
+		dataType: string
+		lineageTag: 4af1d0a2-f6a2-4b5c-956c-f75a009f5d90
+		summarizeBy: none
+		sourceColumn: msdyn_bookableresourceid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Id'
+		dataType: string
+		lineageTag: d1defa39-7524-4a34-ad1a-bf65353907c6
+		summarizeBy: none
+		sourceColumn: msdyn_calendarid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Finish
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c1ef9b5a-25a9-42cb-a79b-eace71bab7f9
+		summarizeBy: none
+		sourceColumn: msdyn_finish
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hard Booked Hours'
+		dataType: double
+		lineageTag: f3ca6283-38f2-4555-a65d-09b345d35613
+		summarizeBy: sum
+		sourceColumn: msdyn_hardbookedhours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Hours
+		dataType: double
+		lineageTag: 261ceef6-d330-4160-9d2d-0a171cbc7043
+		summarizeBy: sum
+		sourceColumn: msdyn_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column msdyn_organizationalunit
+		dataType: string
+		lineageTag: a36893b6-9038-44ea-802f-08b70d393618
+		summarizeBy: none
+		sourceColumn: msdyn_organizationalunit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Percentage
+		dataType: double
+		lineageTag: 3d482a0f-b203-4223-acc7-42b70982fe05
+		summarizeBy: sum
+		sourceColumn: msdyn_percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column msdyn_projectapprover
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5bca8ea3-7312-44e6-b9a1-1a8330326c87
+		summarizeBy: none
+		sourceColumn: msdyn_projectapprover
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Approver'
+		dataType: string
+		lineageTag: 296112bd-922a-4232-8013-ab71698e1046
+		summarizeBy: none
+		sourceColumn: msdyn_projectapprovername
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_resourcecategory
+		dataType: string
+		lineageTag: 8a57c842-7a01-4d99-91dc-d225a0c080cd
+		summarizeBy: none
+		sourceColumn: msdyn_resourcecategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_resourcerequirementid
+		dataType: string
+		lineageTag: c0855029-077d-46b0-bf86-b918e900877b
+		summarizeBy: none
+		sourceColumn: msdyn_resourcerequirementid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Position Description'
+		dataType: string
+		lineageTag: 7fb8caaf-07a1-46c1-a49a-33c6aaef404c
+		summarizeBy: none
+		sourceColumn: msdyn_roledescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Soft Booked Hours'
+		dataType: double
+		lineageTag: aef65bc7-0ac2-47d0-95b4-550c8cfbc72a
+		summarizeBy: sum
+		sourceColumn: msdyn_softbookedhours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Start
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 95c4b19a-a97b-4dbb-bcec-5ebd10463ebf
+		summarizeBy: none
+		sourceColumn: msdyn_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_worktemplate
+		dataType: string
+		lineageTag: b4f70062-9a0a-4e08-88ae-74347d22d9bc
+		summarizeBy: none
+		sourceColumn: msdyn_worktemplate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resourcing Unit'
+		dataType: string
+		lineageTag: 04907bd3-529c-4caf-b560-1d1aa819602c
+		summarizeBy: none
+		sourceColumn: msdyn_organizationalunitname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Work Template'
+		dataType: string
+		lineageTag: 5da127cb-b4ca-4dc4-96ed-d0b85a359a62
+		summarizeBy: none
+		sourceColumn: msdyn_worktemplatename
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resource Requirement'
+		dataType: string
+		lineageTag: c0de4d31-6ba4-4b10-9513-e9b401a6429a
+		summarizeBy: none
+		sourceColumn: msdyn_resourcerequirementidname
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_copiedfromprojectteammember
+		dataType: string
+		lineageTag: c39d75ed-cd76-46d9-836c-54fd8aae11af
+		summarizeBy: none
+		sourceColumn: msdyn_copiedfromprojectteammember
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_creategenericteammemberwithrequirement
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a75b6b98-46ef-463b-83bf-59dbd8bb2773
+		summarizeBy: none
+		sourceColumn: msdyn_creategenericteammemberwithrequirement
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Create Generic Team Member With Requirement'
+		dataType: string
+		lineageTag: 34d77f44-d4b2-41c2-91cc-744693c139ff
+		summarizeBy: none
+		sourceColumn: msdyn_creategenericteammemberwithrequirementname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Marked For Deletion Timestamp'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c8d65e9e-93fc-4fdb-861a-4eac21372429
+		summarizeBy: none
+		sourceColumn: msdyn_markedfordeletiontimestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_deletestatus
+		dataType: int64
+		formatString: 0
+		lineageTag: 35c6c80c-9859-4536-b8f4-0fc7c3530586
+		summarizeBy: sum
+		sourceColumn: msdyn_deletestatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delete Status'
+		dataType: string
+		lineageTag: 9f4ed0df-4ddc-4cc2-a437-e7c39f35c9f5
+		summarizeBy: none
+		sourceColumn: msdyn_deletestatusname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Marked For Deletion Timer'
+		dataType: int64
+		formatString: 0
+		lineageTag: 63766df3-2db0-4b26-a2ed-8e6effb4e531
+		summarizeBy: sum
+		sourceColumn: msdyn_markedfordeletiontimer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Copied From Project Team Member'
+		dataType: string
+		lineageTag: efa9840d-be8c-4dc9-a87e-f79812eee844
+		summarizeBy: none
+		sourceColumn: msdyn_copiedfromprojectteammembername
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_accesslevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 197f35b8-8efc-4b85-ac65-5f14ee32ec86
+		summarizeBy: sum
+		sourceColumn: msdyn_accesslevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Access Level'
+		dataType: string
+		lineageTag: 97f2e931-af82-4f15-bf31-d097e4823ae6
+		summarizeBy: none
+		sourceColumn: msdyn_accesslevelname
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Project Team' = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database("orga69a6651.crm.dynamics.com"),
+				    dbo_msdyn_projectteam = Source{[Schema="dbo",Item="msdyn_projectteam"]}[Data]
+				in
+				    dbo_msdyn_projectteam
+

@@ -1,0 +1,178 @@
+table Date
+	lineageTag: d1a01001-d101-d101-d101-d101d101d101
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: d1a01001-d101-d101-d101-d101d101d102
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Year = YEAR([Date])
+		dataType: int64
+		formatString: 0
+		lineageTag: d1a01001-d101-d101-d101-d101d101d103
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Number' = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d1a01001-d101-d101-d101-d101d101d104
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Month = FORMAT([Date], "MMM")
+		dataType: string
+		lineageTag: d1a01001-d101-d101-d101-d101d101d105
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Month' = FORMAT([Date], "yyyy-MM")
+		dataType: string
+		lineageTag: d1a01001-d101-d101-d101-d101d101d106
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Year Label' = FORMAT([Date], "MMM yyyy")
+		dataType: string
+		lineageTag: d1a01001-d101-d101-d101-d101d101d107
+		summarizeBy: none
+		sortByColumn: 'Year Month'
+
+		annotation SummarizationSetBy = User
+
+	column 'Quarter Number' = INT((MONTH([Date]) + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d1a01001-d101-d101-d101-d101d101d108
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Quarter = "Q" & INT((MONTH([Date]) + 2) / 3)
+		dataType: string
+		lineageTag: d1a01001-d101-d101-d101-d101d101d109
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: 'Quarter Number'
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Quarter' = YEAR([Date]) & " Q" & INT((MONTH([Date]) + 2) / 3)
+		dataType: string
+		lineageTag: d1a01001-d101-d101-d101-d101d101d10a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Day Of Week' = WEEKDAY([Date], 2)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d1a01001-d101-d101-d101-d101d101d10b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Day Name' = FORMAT([Date], "ddd")
+		dataType: string
+		lineageTag: d1a01001-d101-d101-d101-d101d101d10c
+		summarizeBy: none
+		sortByColumn: 'Day Of Week'
+
+		annotation SummarizationSetBy = User
+
+	column 'Week Of Year' = WEEKNUM([Date], 2)
+		dataType: int64
+		formatString: 0
+		lineageTag: d1a01001-d101-d101-d101-d101d101d10d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Today' = [Date] = TODAY()
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d1a01001-d101-d101-d101-d101d101d10e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Past' = [Date] < TODAY()
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d1a01001-d101-d101-d101-d101d101d10f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Future' = [Date] > TODAY()
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d1a01001-d101-d101-d101-d101d101d110
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: d1a01001-d101-d101-d101-d101d101d111
+
+		level Year
+			lineageTag: d1a01001-d101-d101-d101-d101d101d112
+			column: Year
+
+		level Quarter
+			lineageTag: d1a01001-d101-d101-d101-d101d101d113
+			column: Quarter
+
+		level Month
+			lineageTag: d1a01001-d101-d101-d101-d101d101d114
+			column: Month
+
+		level Date
+			lineageTag: d1a01001-d101-d101-d101-d101d101d115
+			column: Date
+
+	partition Date = calculated
+		mode: import
+		source =
+				VAR _allDates =
+				    DISTINCT(
+				        UNION(
+				            SELECTCOLUMNS('Ad Hoc Tasks', "D", 'Ad Hoc Tasks'[Created Date]),
+				            SELECTCOLUMNS('Ad Hoc Tasks', "D", 'Ad Hoc Tasks'[Due Date]),
+				            SELECTCOLUMNS('Ad Hoc Tasks', "D", 'Ad Hoc Tasks'[Completed Date]),
+				            SELECTCOLUMNS('Ad Hoc Tasks', "D", 'Ad Hoc Tasks'[Start Date]),
+				            SELECTCOLUMNS('Execution Tasks', "D", 'Execution Tasks'[Created On]),
+				            SELECTCOLUMNS('Execution Tasks', "D", 'Execution Tasks'[Due Date]),
+				            SELECTCOLUMNS('Execution Tasks', "D", 'Execution Tasks'[Start Date]),
+				            SELECTCOLUMNS('Execution Tasks', "D", 'Execution Tasks'[Finish])
+				        )
+				    )
+				VAR _minD  = MINX(_allDates, [D])
+				VAR _maxD  = MAXX(_allDates, [D])
+				VAR _start = DATE(YEAR(COALESCE(_minD, DATE(YEAR(TODAY()) - 1, 1, 1))), 1, 1)
+				VAR _end   = DATE(YEAR(COALESCE(_maxD, DATE(YEAR(TODAY()) + 1, 12, 31))), 12, 31)
+				RETURN
+				    CALENDAR(_start, _end)
+
+	annotation DefaultItem = 'Date Hierarchy'
+

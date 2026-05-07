@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 380,
+            "y": 80
+          },
+          "nodeIndex": "Ad Hoc Tasks",
+          "nodeLineageTag": "c2a09896-4fc6-4631-9c62-2d508613a4ca",
+          "size": {
+            "height": 360,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 80,
+            "y": 80
+          },
+          "nodeIndex": "Buckets",
+          "nodeLineageTag": "fc2f0b50-9e98-4dab-bc92-1a6fd83d6a7d",
+          "size": {
+            "height": 140,
+            "width": 220
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 80,
+            "y": 260
+          },
+          "nodeIndex": "Users",
+          "nodeLineageTag": "6d994160-d4c2-4806-a8a3-fcc48d7aaa67",
+          "size": {
+            "height": 120,
+            "width": 220
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 80,
+            "y": 420
+          },
+          "nodeIndex": "Boards",
+          "nodeLineageTag": "b1a01001-b101-b101-b101-b101b101b101",
+          "size": {
+            "height": 120,
+            "width": 220
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 720,
+            "y": 80
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "d1a01001-d101-d101-d101-d101d101d101",
+          "size": {
+            "height": 320,
+            "width": 220
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 380,
+            "y": 480
+          },
+          "nodeIndex": "Execution Tasks",
+          "nodeLineageTag": "4bc25e70-fef8-45ce-93b8-27966e2e10f8",
+          "size": {
+            "height": 360,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 720,
+            "y": 480
+          },
+          "nodeIndex": "Projects",
+          "nodeLineageTag": "5727b9bf-56de-48d5-83e8-7690ab9b03f3",
+          "size": {
+            "height": 220,
+            "width": 220
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 980,
+            "y": 480
+          },
+          "nodeIndex": "Project Team",
+          "nodeLineageTag": "7e2974bc-20f2-4915-b607-607aceafaed5",
+          "size": {
+            "height": 200,
+            "width": 220
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 980,
+            "y": 80
+          },
+          "nodeIndex": "Metrics",
+          "nodeLineageTag": "99a01001-9901-9901-9901-990199019901",
+          "size": {
+            "height": 320,
+            "width": 220
+          },
+          "zIndex": 9
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

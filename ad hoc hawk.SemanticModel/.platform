@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ad hoc hawk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a7be23f6-7cbf-4e1d-9146-5a667bd7739e"
+  }
+}

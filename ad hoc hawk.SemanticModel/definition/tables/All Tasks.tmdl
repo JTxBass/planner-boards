@@ -1,0 +1,241 @@
+table 'All Tasks'
+	lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaa1
+
+	column Board
+		dataType: string
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaa2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Board]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task ID'
+		dataType: string
+		isHidden
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaa3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Task ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaa4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Title]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bucket
+		dataType: string
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaa5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Bucket]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assignee
+		dataType: string
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaa6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Assignee]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaa7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaa8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: string
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaa9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Priority]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Priority Score'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaaa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Priority Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Percent Complete'
+		dataType: int64
+		formatString: 0
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaab
+		summarizeBy: average
+		isNameInferred
+		sourceColumn: [Percent Complete]
+
+		annotation SummarizationSetBy = User
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaac
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Due Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaad
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Created Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Completed'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Is Completed]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Overdue'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aaaf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Is Overdue]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Blocked'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aab0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Is Blocked]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Until Due'
+		dataType: int64
+		formatString: 0
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aab1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Days Until Due]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age (Days)'
+		dataType: int64
+		formatString: 0
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aab2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Age (Days)]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Bucket'
+		dataType: string
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aab3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Due Bucket]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Bucket Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aaa01001-aaa1-aaa1-aaa1-aaa1aaa1aab4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Due Bucket Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'All Tasks' = calculated
+		mode: import
+		source =
+				UNION(
+				    SELECTCOLUMNS(
+				        'Ad Hoc Tasks',
+				        "Board",            'Ad Hoc Tasks'[Board],
+				        "Task ID",          'Ad Hoc Tasks'[Task ID],
+				        "Title",            'Ad Hoc Tasks'[Title],
+				        "Bucket",           RELATED(Buckets[Bucket Name]),
+				        "Assignee",         COALESCE(RELATED(Users[Name]), "Unassigned"),
+				        "Status",           'Ad Hoc Tasks'[Status],
+				        "Status Sort",      'Ad Hoc Tasks'[Status Sort],
+				        "Priority",         'Ad Hoc Tasks'[Priority],
+				        "Priority Score",   'Ad Hoc Tasks'[Priority Score],
+				        "Percent Complete", 'Ad Hoc Tasks'[Percent Complete],
+				        "Due Date",         'Ad Hoc Tasks'[Due Date],
+				        "Created Date",     'Ad Hoc Tasks'[Created Date],
+				        "Is Completed",     'Ad Hoc Tasks'[Is Completed],
+				        "Is Overdue",       'Ad Hoc Tasks'[Is Overdue],
+				        "Is Blocked",       'Ad Hoc Tasks'[Is Blocked],
+				        "Days Until Due",  'Ad Hoc Tasks'[Days Until Due],
+				        "Age (Days)",       'Ad Hoc Tasks'[Age (Days)],
+				        "Due Bucket",       'Ad Hoc Tasks'[Due Bucket],
+				        "Due Bucket Sort",  'Ad Hoc Tasks'[Due Bucket Sort]
+				    ),
+				    SELECTCOLUMNS(
+				        'Execution Tasks',
+				        "Board",            'Execution Tasks'[Board],
+				        "Task ID",          'Execution Tasks'[Project task ID],
+				        "Title",            'Execution Tasks'[Project Task Name],
+				        "Bucket",           COALESCE('Execution Tasks'[Project Bucket], "(No Bucket)"),
+				        "Assignee",         COALESCE('Execution Tasks'[Owner], "Unassigned"),
+				        "Status",           'Execution Tasks'[Status],
+				        "Status Sort",      'Execution Tasks'[Status Sort],
+				        "Priority",         'Execution Tasks'[Priority Label],
+				        "Priority Score",   'Execution Tasks'[Priority],
+				        "Percent Complete", 'Execution Tasks'[Percent Complete],
+				        "Due Date",         'Execution Tasks'[Due Date],
+				        "Created Date",     'Execution Tasks'[Created On],
+				        "Is Completed",     'Execution Tasks'[Is Completed],
+				        "Is Overdue",       'Execution Tasks'[Is Overdue],
+				        "Is Blocked",       'Execution Tasks'[Is Blocked],
+				        "Days Until Due",  'Execution Tasks'[Days Until Due],
+				        "Age (Days)",       'Execution Tasks'[Age (Days)],
+				        "Due Bucket",       'Execution Tasks'[Due Bucket],
+				        "Due Bucket Sort",  'Execution Tasks'[Due Bucket Sort]
+				    )
+				)
+
+	annotation PBI_Id = aaa01001aaa1aaa1aaa1aaa1aaa1aaa1
+

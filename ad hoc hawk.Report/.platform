@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ad hoc hawk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "046a9f55-1ea9-4709-9f9f-78d40e31f024"
+  }
+}

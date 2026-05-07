@@ -1,0 +1,341 @@
+table 'Ad Hoc Tasks'
+	lineageTag: c2a09896-4fc6-4631-9c62-2d508613a4ca
+
+	column 'Task ID'
+		dataType: string
+		isHidden
+		lineageTag: 0746cb6d-5aba-4e94-8866-3b5ab122db95
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bucket ID'
+		dataType: string
+		isHidden
+		lineageTag: 79e51530-e816-432a-a9d0-f0a711fe40a0
+		summarizeBy: none
+		sourceColumn: bucketId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Plan ID'
+		dataType: string
+		isHidden
+		lineageTag: cb762a6c-0cf2-4e9a-8bad-f5b1246fc2ed
+		summarizeBy: none
+		sourceColumn: planId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned To ID'
+		dataType: string
+		isHidden
+		lineageTag: c922fb48-b3f1-4ff5-a0d7-b95bd0f42720
+		summarizeBy: none
+		sourceColumn: AssignedToID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: 67c54f58-fefc-462a-aa0b-69809dbcd768
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1f7af731-9ad9-47a3-8f35-5baf42c9b0cb
+		summarizeBy: none
+		sourceColumn: createdDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 9af58f5d-7c83-4e10-9c6c-b55b134c1e04
+		summarizeBy: none
+		sourceColumn: startDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 714b8df3-0392-4024-8ab2-206c060fe3eb
+		summarizeBy: none
+		sourceColumn: dueDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Completed Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2f3dec20-fae4-4603-ac31-6041af6d44fb
+		summarizeBy: none
+		sourceColumn: completedDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Percent Complete'
+		dataType: int64
+		formatString: 0
+		lineageTag: aac47e36-ebef-4557-813c-bdbec1793737
+		summarizeBy: none
+		sourceColumn: percentComplete
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Priority Score'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1bc4da4a-8013-4261-bd2e-5849d6ae6463
+		summarizeBy: none
+		sourceColumn: priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority =
+			SWITCH(
+			    TRUE(),
+			    'Ad Hoc Tasks'[Priority Score] <= 1, "Urgent",
+			    'Ad Hoc Tasks'[Priority Score] <= 3, "Important",
+			    'Ad Hoc Tasks'[Priority Score] <= 5, "Medium",
+			    'Ad Hoc Tasks'[Priority Score] <= 9, "Low",
+			    "Unspecified"
+			)
+		dataType: string
+		lineageTag: f1a01001-1001-1001-1001-100110011001
+		summarizeBy: none
+		sortByColumn: 'Priority Score'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Has Description'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 47955020-1ea4-4e17-9c64-6df9bef587e7
+		summarizeBy: none
+		sourceColumn: hasDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Active Checklist Items'
+		dataType: int64
+		formatString: 0
+		lineageTag: 08089050-3a20-4d17-aa98-48f21ade13a8
+		summarizeBy: sum
+		sourceColumn: activeChecklistItemCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Checklist Items'
+		dataType: int64
+		formatString: 0
+		lineageTag: e61800e0-8dcb-4b2f-9b60-b0d91e7a1dcb
+		summarizeBy: sum
+		sourceColumn: checklistItemCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reference Count'
+		dataType: int64
+		formatString: 0
+		lineageTag: a8b9d5ce-f594-4227-90bf-c519cb93ceaa
+		summarizeBy: sum
+		sourceColumn: referenceCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status =
+			VAR _pct = 'Ad Hoc Tasks'[Percent Complete]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    _pct >= 100, "Completed",
+			    _pct > 0,    "In Progress",
+			    "Not Started"
+			)
+		dataType: string
+		lineageTag: f2a01001-1001-1001-1001-100110011001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Sort' =
+			SWITCH(
+			    'Ad Hoc Tasks'[Status],
+			    "Not Started", 1,
+			    "In Progress", 2,
+			    "Completed", 3,
+			    99
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f3a01001-1001-1001-1001-100110011001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Completed' = 'Ad Hoc Tasks'[Percent Complete] >= 100
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f4a01001-1001-1001-1001-100110011001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Overdue' =
+			NOT ISBLANK('Ad Hoc Tasks'[Due Date])
+			    && 'Ad Hoc Tasks'[Due Date] < TODAY()
+			    && 'Ad Hoc Tasks'[Percent Complete] < 100
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f5a01001-1001-1001-1001-100110011001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Blocked' =
+			VAR _bucket = LOOKUPVALUE(Buckets[Bucket Name], Buckets[Bucket ID], 'Ad Hoc Tasks'[Bucket ID])
+			RETURN
+			COALESCE(
+			    SEARCH("blocked", _bucket, 1, 0) > 0
+			    || SEARCH("at risk", _bucket, 1, 0) > 0
+			    || SEARCH("hold", _bucket, 1, 0) > 0,
+			    FALSE
+			)
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f6a01001-1001-1001-1001-100110011001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Until Due' =
+			IF(
+			    ISBLANK('Ad Hoc Tasks'[Due Date]),
+			    BLANK(),
+			    DATEDIFF(TODAY(), 'Ad Hoc Tasks'[Due Date], DAY)
+			)
+		dataType: int64
+		formatString: 0
+		lineageTag: f7a01001-1001-1001-1001-100110011001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age (Days)' =
+			IF(
+			    ISBLANK('Ad Hoc Tasks'[Created Date]),
+			    BLANK(),
+			    DATEDIFF('Ad Hoc Tasks'[Created Date], TODAY(), DAY)
+			)
+		dataType: int64
+		formatString: 0
+		lineageTag: f8a01001-1001-1001-1001-100110011001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Bucket' =
+			VAR _due = 'Ad Hoc Tasks'[Due Date]
+			VAR _today = TODAY()
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    'Ad Hoc Tasks'[Percent Complete] >= 100, "Completed",
+			    ISBLANK(_due), "No Due Date",
+			    _due < _today, "Overdue",
+			    _due <= _today + 7, "Due This Week",
+			    _due <= _today + 30, "Due This Month",
+			    "Due Later"
+			)
+		dataType: string
+		lineageTag: f9a01001-1001-1001-1001-100110011001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Bucket Sort' =
+			SWITCH(
+			    'Ad Hoc Tasks'[Due Bucket],
+			    "Overdue", 1,
+			    "Due This Week", 2,
+			    "Due This Month", 3,
+			    "Due Later", 4,
+			    "No Due Date", 5,
+			    "Completed", 6,
+			    99
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: faa01001-1001-1001-1001-100110011001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Board = "Ad Hoc"
+		dataType: string
+		lineageTag: fba01001-1001-1001-1001-100110011001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Hint'
+		dataType: string
+		isHidden
+		lineageTag: 85af695d-022e-472b-8b7b-d4f80613faf1
+		summarizeBy: none
+		sourceColumn: orderHint
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Conversation Thread ID'
+		dataType: string
+		isHidden
+		lineageTag: 8e39c823-5091-45ea-8204-9aff5bda6a4c
+		summarizeBy: none
+		sourceColumn: conversationThreadId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assignee Priority'
+		dataType: string
+		isHidden
+		lineageTag: e80e6a2e-2e6a-498f-beb4-06291b7c18f5
+		summarizeBy: none
+		sourceColumn: assigneePriority
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preview Type'
+		dataType: string
+		isHidden
+		lineageTag: 274ae722-c142-4917-83e1-0e5b5c841e58
+		summarizeBy: none
+		sourceColumn: previewType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ad Hoc Tasks' = m
+		mode: import
+		source =
+				let
+				    Source = OData.Feed("https://graph.microsoft.com/v1.0/planner/plans/DbNO0cfWnEepr_MIZz_JoGUAFd0n/tasks", null, [Implementation="2.0"]),
+				    #"Added Custom" = Table.AddColumn(Source, "AssignedToID", each Record.FieldNames([assignments])),
+				    #"Expanded AssignedToID" = Table.ExpandListColumn(#"Added Custom", "AssignedToID")
+				in
+				    #"Expanded AssignedToID"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

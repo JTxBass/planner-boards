@@ -1,0 +1,73 @@
+relationship 09810d9f-2995-16be-76f8-e7cda866db78
+	fromColumn: 'Ad Hoc Tasks'.'Bucket ID'
+	toColumn: Buckets.'Bucket ID'
+
+relationship 6130b179-4b48-e711-7d0e-93233233e255
+	fromColumn: 'Ad Hoc Tasks'.'Assigned To ID'
+	toColumn: Users.AssignedToID
+
+relationship a1a01001-a101-a101-a101-a101a101a101
+	fromColumn: 'Ad Hoc Tasks'.'Due Date'
+	toColumn: Date.Date
+
+relationship a1a01001-a101-a101-a101-a101a101a102
+	isActive: false
+	fromColumn: 'Ad Hoc Tasks'.'Created Date'
+	toColumn: Date.Date
+
+relationship a1a01001-a101-a101-a101-a101a101a103
+	isActive: false
+	fromColumn: 'Ad Hoc Tasks'.'Completed Date'
+	toColumn: Date.Date
+
+relationship a1a01001-a101-a101-a101-a101a101a104
+	isActive: false
+	fromColumn: 'Ad Hoc Tasks'.'Start Date'
+	toColumn: Date.Date
+
+relationship a1a01001-a101-a101-a101-a101a101a105
+	fromColumn: 'Execution Tasks'.'Due Date'
+	toColumn: Date.Date
+
+relationship a1a01001-a101-a101-a101-a101a101a106
+	isActive: false
+	fromColumn: 'Execution Tasks'.'Created On'
+	toColumn: Date.Date
+
+relationship a1a01001-a101-a101-a101-a101a101a107
+	isActive: false
+	fromColumn: 'Execution Tasks'.'Start Date'
+	toColumn: Date.Date
+
+relationship a1a01001-a101-a101-a101-a101a101a108
+	isActive: false
+	fromColumn: 'Execution Tasks'.Finish
+	toColumn: Date.Date
+
+relationship dcaff124-e2d2-4685-a68b-e70f86395904
+	fromColumn: 'Execution Tasks'.'Project ID'
+	toColumn: Projects.Project
+
+	annotation PBI_IsFromSource = FS
+
+relationship a1a01001-a101-a101-a101-a101a101a109
+	fromColumn: 'Ad Hoc Tasks'.Board
+	toColumn: Boards.Board
+
+relationship a1a01001-a101-a101-a101-a101a101a10a
+	fromColumn: 'Execution Tasks'.Board
+	toColumn: Boards.Board
+
+relationship a1a01001-a101-a101-a101-a101a101a10b
+	fromColumn: 'All Tasks'.Board
+	toColumn: Boards.Board
+
+relationship a1a01001-a101-a101-a101-a101a101a10c
+	fromColumn: 'All Tasks'.'Due Date'
+	toColumn: Date.Date
+
+relationship a1a01001-a101-a101-a101-a101a101a10d
+	isActive: false
+	fromColumn: 'All Tasks'.'Created Date'
+	toColumn: Date.Date
+

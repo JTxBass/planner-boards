@@ -1,0 +1,38 @@
+table Users
+	lineageTag: 6d994160-d4c2-4806-a8a3-fcc48d7aaa67
+
+	column AssignedToID
+		isHidden
+		lineageTag: 4c7a6cd6-3ede-42bd-8e43-f874b23a7431
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AssignedToID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		lineageTag: 1203a561-ed77-4571-9370-86de48431b5d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Users = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "AssignedToID", STRING,
+				    "Name", STRING,
+				    {
+				        {"9e968577-8dc0-49df-827b-bc8937000c38", "Kathryn"},
+				        {"36e9933d-4558-4de0-b2a4-9f91e94a2167", "RJ"},
+				        {"d32a8edd-69a4-4a7b-8f8d-ae244ee2788d", "James"},
+				        {"a805ffb2-ace7-4256-b282-6e0c30ffcc09", "Josh"},
+				        {"dd8d58e6-9906-40b7-b3a8-fd8ab22ea8c2", "Andrew"},
+				        {"68d39a60-a6c9-4915-8854-35046f93e861", "Matt"}
+				    }
+				)
+
+	annotation PBI_Id = 2b74f86fe1d845c7beaeeb902415211a
+

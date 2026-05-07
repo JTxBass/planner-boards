@@ -1,0 +1,38 @@
+table Boards
+	lineageTag: b1a01001-b101-b101-b101-b101b101b101
+
+	column Board
+		dataType: string
+		lineageTag: b1a01001-b101-b101-b101-b101b101b102
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Board]
+		sortByColumn: 'Board Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Board Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b1a01001-b101-b101-b101-b101b101b103
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Board Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Boards = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Board", STRING,
+				    "Board Sort", INTEGER,
+				    {
+				        {"Ad Hoc", 1},
+				        {"Execution", 2}
+				    }
+				)
+
+	annotation PBI_Id = b1a01001b101b101b101b101b101b101
+

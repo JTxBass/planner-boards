@@ -1,0 +1,817 @@
+table 'Execution Tasks'
+	lineageTag: 4bc25e70-fef8-45ce-93b8-27966e2e10f8
+
+	column 'Project task ID'
+		dataType: string
+		isHidden
+		lineageTag: 4886a3fb-0c48-4e4a-b102-414f44c6d743
+		summarizeBy: none
+		sourceColumn: msdyn_projecttaskid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Task Name'
+		dataType: string
+		lineageTag: 8b26de9a-f799-40b2-b149-78905b2db424
+		summarizeBy: none
+		sourceColumn: msdyn_subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project ID'
+		dataType: string
+		isHidden
+		lineageTag: 5454c44a-8812-4257-a6bb-fdfafd80d9d3
+		summarizeBy: none
+		sourceColumn: msdyn_project
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project
+		dataType: string
+		lineageTag: dfc72d74-6677-4aaa-8129-2b23602fb52f
+		summarizeBy: none
+		sourceColumn: msdyn_projectname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Bucket'
+		dataType: string
+		lineageTag: a451d528-52f9-4dfa-b198-051974e496c5
+		summarizeBy: none
+		sourceColumn: msdyn_projectbucketname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Task'
+		dataType: string
+		lineageTag: b3f9a222-fafc-42c4-ad93-faf0358ffda0
+		summarizeBy: none
+		sourceColumn: msdyn_parenttaskname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Sprint'
+		dataType: string
+		lineageTag: 65aa1496-c427-46d2-8fc0-c4b9c047daa7
+		summarizeBy: none
+		sourceColumn: msdyn_projectsprintname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: f6b845c6-b7f3-4dc5-8787-b42535327e23
+		summarizeBy: none
+		sourceColumn: owneridname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Notes - Plain text'
+		dataType: string
+		lineageTag: bf3f2eb3-2f1f-4277-9d0a-b5c9eb466d7e
+		summarizeBy: none
+		sourceColumn: msdyn_descriptionplaintext
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 91fb9738-3ea4-4a07-9787-0f6bcb8cfb61
+		summarizeBy: none
+		sourceColumn: createdon
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified On'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b9a4047f-220e-48b0-9c75-28380b443bd3
+		summarizeBy: none
+		sourceColumn: modifiedon
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d189fdfa-d886-4a22-840b-147bad95bf43
+		summarizeBy: none
+		sourceColumn: msdyn_scheduledstart
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 77c1e0e7-df55-469e-8345-433eb2a74cc4
+		summarizeBy: none
+		sourceColumn: msdyn_scheduledend
+
+		annotation SummarizationSetBy = Automatic
+
+	column Finish
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6b87d698-ddfd-49ab-ae04-dde02ce80049
+		summarizeBy: none
+		sourceColumn: msdyn_finish
+
+		annotation SummarizationSetBy = Automatic
+
+	column Duration
+		dataType: double
+		lineageTag: 0032f03f-d584-40dc-bea0-da4c7ce31220
+		summarizeBy: sum
+		sourceColumn: msdyn_duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Effort
+		dataType: double
+		lineageTag: 22ff5cfa-542c-464c-b95a-7f36853db947
+		summarizeBy: sum
+		sourceColumn: msdyn_effort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Completed (Hours)'
+		dataType: double
+		lineageTag: 519be5d9-8f30-4b33-9cdf-b1e4bd07a55e
+		summarizeBy: sum
+		sourceColumn: msdyn_effortcompleted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Effort Remaining (Hours)'
+		dataType: double
+		lineageTag: 88118336-4dde-4465-a37d-eef751ddabdf
+		summarizeBy: sum
+		sourceColumn: msdyn_effortremaining
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '% Complete'
+		dataType: double
+		isHidden
+		lineageTag: 7608ac25-c3a6-4a38-bd53-52f1a611ebdd
+		summarizeBy: none
+		sourceColumn: msdyn_progress
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Percent Complete' = INT(ROUND('Execution Tasks'[% Complete] * 100, 0))
+		dataType: int64
+		formatString: 0
+		lineageTag: a1a02001-2001-2001-2001-200120012001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7a34270c-1b18-48fb-a3f6-e6cdf2a34de1
+		summarizeBy: none
+		sourceColumn: msdyn_priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Priority Label' =
+			SWITCH(
+			    TRUE(),
+			    'Execution Tasks'[Priority] <= 1, "Urgent",
+			    'Execution Tasks'[Priority] <= 3, "Important",
+			    'Execution Tasks'[Priority] <= 5, "Medium",
+			    'Execution Tasks'[Priority] <= 9, "Low",
+			    "Unspecified"
+			)
+		dataType: string
+		lineageTag: a2a02001-2001-2001-2001-200120012001
+		summarizeBy: none
+		sortByColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Critical'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8eaf7c73-73a4-45dc-9e96-041470dbbd9b
+		summarizeBy: none
+		sourceColumn: msdyn_iscritical
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Milestone'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7d056cdb-d01a-4462-82bf-02ce4ec49245
+		summarizeBy: none
+		sourceColumn: msdyn_ismilestone
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Summary'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5d65aadc-36cc-42b1-9f2a-d5800514e8b6
+		summarizeBy: none
+		sourceColumn: msdyn_summary
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outline Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: d32bb9f5-e3bb-47a3-9208-f2a2906169a1
+		summarizeBy: none
+		sourceColumn: msdyn_outlinelevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Task Status'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 02e0221e-6a54-48b5-bd20-26e4b46fb3a4
+		summarizeBy: none
+		sourceColumn: statecode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Name'
+		dataType: string
+		isHidden
+		lineageTag: 366e35ab-cada-4d53-8720-d4038f275f72
+		summarizeBy: none
+		sourceColumn: statecodename
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Reason'
+		dataType: string
+		lineageTag: 26d3f0f7-86be-43a6-90b1-9d368c4511e4
+		summarizeBy: none
+		sourceColumn: statuscodename
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status =
+			VAR _pct = 'Execution Tasks'[Percent Complete]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    _pct >= 100, "Completed",
+			    _pct > 0,    "In Progress",
+			    "Not Started"
+			)
+		dataType: string
+		lineageTag: a3a02001-2001-2001-2001-200120012001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Sort' =
+			SWITCH(
+			    'Execution Tasks'[Status],
+			    "Not Started", 1,
+			    "In Progress", 2,
+			    "Completed", 3,
+			    99
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a4a02001-2001-2001-2001-200120012001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Completed' = 'Execution Tasks'[Percent Complete] >= 100
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a5a02001-2001-2001-2001-200120012001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Overdue' =
+			NOT ISBLANK('Execution Tasks'[Due Date])
+			    && 'Execution Tasks'[Due Date] < TODAY()
+			    && 'Execution Tasks'[Percent Complete] < 100
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a6a02001-2001-2001-2001-200120012001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Blocked' =
+			VAR _bucket = COALESCE('Execution Tasks'[Project Bucket], "")
+			RETURN
+			COALESCE(
+			    SEARCH("blocked", _bucket, 1, 0) > 0
+			    || SEARCH("at risk", _bucket, 1, 0) > 0
+			    || SEARCH("hold", _bucket, 1, 0) > 0,
+			    FALSE
+			)
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a7a02001-2001-2001-2001-200120012001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Until Due' =
+			IF(
+			    ISBLANK('Execution Tasks'[Due Date]),
+			    BLANK(),
+			    DATEDIFF(TODAY(), 'Execution Tasks'[Due Date], DAY)
+			)
+		dataType: int64
+		formatString: 0
+		lineageTag: a8a02001-2001-2001-2001-200120012001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age (Days)' =
+			IF(
+			    ISBLANK('Execution Tasks'[Created On]),
+			    BLANK(),
+			    DATEDIFF('Execution Tasks'[Created On], TODAY(), DAY)
+			)
+		dataType: int64
+		formatString: 0
+		lineageTag: a9a02001-2001-2001-2001-200120012001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Bucket' =
+			VAR _due = 'Execution Tasks'[Due Date]
+			VAR _today = TODAY()
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    'Execution Tasks'[Percent Complete] >= 100, "Completed",
+			    ISBLANK(_due), "No Due Date",
+			    _due < _today, "Overdue",
+			    _due <= _today + 7, "Due This Week",
+			    _due <= _today + 30, "Due This Month",
+			    "Due Later"
+			)
+		dataType: string
+		lineageTag: aaa02001-2001-2001-2001-200120012001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Bucket Sort' =
+			SWITCH(
+			    'Execution Tasks'[Due Bucket],
+			    "Overdue", 1,
+			    "Due This Week", 2,
+			    "Due This Month", 3,
+			    "Due Later", 4,
+			    "No Due Date", 5,
+			    "Completed", 6,
+			    99
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aba02001-2001-2001-2001-200120012001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Board = "Execution"
+		dataType: string
+		lineageTag: aca02001-2001-2001-2001-200120012001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdby
+		dataType: string
+		lineageTag: 76d12aad-57c5-4e85-af3d-9465aa5aa858
+		summarizeBy: none
+		sourceColumn: createdby
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedby
+		dataType: string
+		lineageTag: 3eb426ef-7fe7-494d-945d-52efd8d564e4
+		summarizeBy: none
+		sourceColumn: modifiedby
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdonbehalfby
+		dataType: string
+		lineageTag: fbb7fbaa-c52b-4846-a30c-b52d7f6e9a2a
+		summarizeBy: none
+		sourceColumn: createdonbehalfby
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedonbehalfby
+		dataType: string
+		lineageTag: 322d6013-75f5-4280-aae9-182a6b4787dc
+		summarizeBy: none
+		sourceColumn: modifiedonbehalfby
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By'
+		dataType: string
+		lineageTag: c6e51371-5bee-48ed-81b7-4fd80f67e712
+		summarizeBy: none
+		sourceColumn: createdbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdbyyominame
+		dataType: string
+		lineageTag: bad97ca4-adcb-4296-9e3a-7ad7be868127
+		summarizeBy: none
+		sourceColumn: createdbyyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By (Delegate)'
+		dataType: string
+		lineageTag: 46c7d898-a115-4a15-adb2-299ae52efab9
+		summarizeBy: none
+		sourceColumn: createdonbehalfbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column createdonbehalfbyyominame
+		dataType: string
+		lineageTag: ef176029-66f3-4293-9127-5ad54352000b
+		summarizeBy: none
+		sourceColumn: createdonbehalfbyyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By'
+		dataType: string
+		lineageTag: 8c573ec1-1b37-4eba-b7d3-988e36ccdca1
+		summarizeBy: none
+		sourceColumn: modifiedbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedbyyominame
+		dataType: string
+		lineageTag: aff619d9-3fd0-41b7-bf12-b689bfe94f71
+		summarizeBy: none
+		sourceColumn: modifiedbyyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By (Delegate)'
+		dataType: string
+		lineageTag: 00d4be45-8e11-4edf-b116-f94320e13753
+		summarizeBy: none
+		sourceColumn: modifiedonbehalfbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedonbehalfbyyominame
+		dataType: string
+		lineageTag: c2c60fc0-6837-4de5-b832-0130e753c864
+		summarizeBy: none
+		sourceColumn: modifiedonbehalfbyyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownerid
+		dataType: string
+		lineageTag: 9ae4f972-45c1-4039-9d86-2d476515fe14
+		summarizeBy: none
+		sourceColumn: ownerid
+
+		annotation SummarizationSetBy = Automatic
+
+	column owneridyominame
+		dataType: string
+		lineageTag: 10ef7519-164b-4295-9700-8b35ba6014cc
+		summarizeBy: none
+		sourceColumn: owneridyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningbusinessunit
+		dataType: string
+		lineageTag: c55d54a7-be94-4482-aa52-bda62df7259e
+		summarizeBy: none
+		sourceColumn: owningbusinessunit
+
+		annotation SummarizationSetBy = Automatic
+
+	column owninguser
+		dataType: string
+		lineageTag: 7862d79c-db90-4944-a740-ba0096196663
+		summarizeBy: none
+		sourceColumn: owninguser
+
+		annotation SummarizationSetBy = Automatic
+
+	column owningteam
+		dataType: string
+		lineageTag: c32dfa11-fd4d-429c-8ad6-64842b2cac22
+		summarizeBy: none
+		sourceColumn: owningteam
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owning Business Unit'
+		dataType: string
+		lineageTag: 1a778525-0f7d-4975-bd17-117f76551318
+		summarizeBy: none
+		sourceColumn: owningbusinessunitname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Reason 2'
+		dataType: int64
+		formatString: 0
+		lineageTag: 06a56b39-36ae-4bf3-bd96-bdc5f4caa922
+		summarizeBy: sum
+		sourceColumn: statuscode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Import Sequence Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: e5618aa3-da8d-4929-a4a5-ce4ddab56c0e
+		summarizeBy: sum
+		sourceColumn: importsequencenumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Record Created On'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2f89308a-5aa8-49f9-963b-3a6e39014839
+		summarizeBy: none
+		sourceColumn: overriddencreatedon
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Zone Rule Version Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 772de952-46a5-420d-9272-2192e294ed2f
+		summarizeBy: sum
+		sourceColumn: timezoneruleversionnumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UTC Conversion Time Zone Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 90e37eaa-b528-44b3-9407-50b02b61e4e3
+		summarizeBy: count
+		sourceColumn: utcconversiontimezonecode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Process Id'
+		dataType: string
+		lineageTag: b679fedf-91c7-4c23-b845-fa05f2e4b0b7
+		summarizeBy: none
+		sourceColumn: processid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Process Stage'
+		dataType: string
+		lineageTag: a889da30-d082-4f94-8344-51c6b3fcfff3
+		summarizeBy: none
+		sourceColumn: stageid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Traversed Path'
+		dataType: string
+		lineageTag: ffc07367-a8ee-455c-9953-619b4b74a60b
+		summarizeBy: none
+		sourceColumn: traversedpath
+
+		annotation SummarizationSetBy = Automatic
+
+	column Notes
+		dataType: string
+		lineageTag: 070907f0-1d38-4c0a-9fc0-92d55ab04cc7
+		summarizeBy: none
+		sourceColumn: msdyn_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Display Sequence'
+		dataType: double
+		lineageTag: abbe8b08-1978-4bd4-9e48-37e685f9eaff
+		summarizeBy: sum
+		sourceColumn: msdyn_displaysequence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Critical
+		dataType: string
+		lineageTag: 6879843e-a254-4fbe-b536-ef3826285042
+		summarizeBy: none
+		sourceColumn: msdyn_iscriticalname
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_ismanual
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e869a709-367e-4f12-95a5-d44707baf205
+		summarizeBy: none
+		sourceColumn: msdyn_ismanual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manually Scheduled'
+		dataType: string
+		lineageTag: 87c06fc4-7e02-44ef-a692-d8b647c6a97e
+		summarizeBy: none
+		sourceColumn: msdyn_ismanualname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Milestone 2'
+		dataType: string
+		lineageTag: 76539bbb-58ce-4e8b-b650-450fe028fdb2
+		summarizeBy: none
+		sourceColumn: msdyn_ismilestonename
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Summary Task'
+		dataType: string
+		lineageTag: 1346f9e3-9f6d-47f1-bd0f-0eef556a6c59
+		summarizeBy: none
+		sourceColumn: msdyn_summaryname
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_parenttask
+		dataType: string
+		lineageTag: c5839f91-1848-4bec-8198-b270856788eb
+		summarizeBy: none
+		sourceColumn: msdyn_parenttask
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_projectbucket
+		dataType: string
+		lineageTag: 1dcc3e81-0514-4931-9802-211667546a86
+		summarizeBy: none
+		sourceColumn: msdyn_projectbucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_resourcecategory
+		dataType: string
+		lineageTag: 54adf53f-9a59-4f18-809e-53e3f20d0d56
+		summarizeBy: none
+		sourceColumn: msdyn_resourcecategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_resourceorganizationalunitid
+		dataType: string
+		lineageTag: ba73c350-8203-46a0-9da9-ef151dc9d924
+		summarizeBy: none
+		sourceColumn: msdyn_resourceorganizationalunitid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Start
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e870dda7-c6d8-4083-a7c5-60aca03d2bd5
+		summarizeBy: none
+		sourceColumn: msdyn_start
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Role (Deprecated in v3.0)'
+		dataType: string
+		lineageTag: 1d1d514f-e9e9-4f4d-b70b-3965df7569ac
+		summarizeBy: none
+		sourceColumn: msdyn_resourcecategoryname
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resourcing unit (Deprecated in v3.0)'
+		dataType: string
+		lineageTag: 89442c4c-94b6-49fc-b93d-e07bb5f49665
+		summarizeBy: none
+		sourceColumn: msdyn_resourceorganizationalunitidname
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_projectsprint
+		dataType: string
+		lineageTag: c390b0db-c13b-429f-8aaa-e45cf95024f0
+		summarizeBy: none
+		sourceColumn: msdyn_projectsprint
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_pfwcreatedby
+		dataType: string
+		lineageTag: 8b2f0280-3f29-4526-b39e-5eacc376d664
+		summarizeBy: none
+		sourceColumn: msdyn_pfwcreatedby
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_pfwmodifiedby
+		dataType: string
+		lineageTag: a1b9acd3-2e0f-44a5-a2ff-033317165744
+		summarizeBy: none
+		sourceColumn: msdyn_pfwmodifiedby
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project for the web CreatedBy'
+		dataType: string
+		lineageTag: fdf2deb9-6727-43ae-bae8-3fcb177f45cc
+		summarizeBy: none
+		sourceColumn: msdyn_pfwcreatedbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_pfwcreatedbyyominame
+		dataType: string
+		lineageTag: 97130f2a-630d-4c82-b684-ddd0e4f3009a
+		summarizeBy: none
+		sourceColumn: msdyn_pfwcreatedbyyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project for the web ModifiedBy'
+		dataType: string
+		lineageTag: d14e67c2-515c-4307-a5a9-153a4b3cadb0
+		summarizeBy: none
+		sourceColumn: msdyn_pfwmodifiedbyname
+
+		annotation SummarizationSetBy = Automatic
+
+	column msdyn_pfwmodifiedbyyominame
+		dataType: string
+		lineageTag: 5cc360c6-f41f-4521-85d4-de5a6652e308
+		summarizeBy: none
+		sourceColumn: msdyn_pfwmodifiedbyyominame
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date Time Zone Agnostic'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a119d589-114e-45af-ab97-a921b4276b1d
+		summarizeBy: none
+		sourceColumn: msdyn_tzascheduledend
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date Time Zone Agnostic'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1b7e3e4d-4396-4a0c-bdee-03f6ab61519d
+		summarizeBy: none
+		sourceColumn: msdyn_tzascheduledstart
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Execution Tasks' = m
+		mode: import
+		source =
+				let
+				    Source = CommonDataService.Database("orga69a6651.crm.dynamics.com"),
+				    dbo_msdyn_projecttask = Source{[Schema="dbo",Item="msdyn_projecttask"]}[Data]
+				in
+				    dbo_msdyn_projecttask
+

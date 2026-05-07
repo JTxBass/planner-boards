@@ -1,0 +1,48 @@
+table Buckets
+	lineageTag: fc2f0b50-9e98-4dab-bc92-1a6fd83d6a7d
+
+	column 'Bucket ID'
+		dataType: string
+		isHidden
+		lineageTag: 4393583f-f95d-43ad-beea-b3bd51429bf2
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bucket Name'
+		dataType: string
+		lineageTag: 11740189-5f5d-450f-9523-8962a4a0b259
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Hint'
+		dataType: string
+		isHidden
+		lineageTag: 11cbb663-3120-45f9-a531-852a93f0c4c2
+		summarizeBy: none
+		sourceColumn: orderHint
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Plan ID'
+		dataType: string
+		isHidden
+		lineageTag: 1a0ccf05-97d3-4011-8d3f-3950ed90dd4b
+		summarizeBy: none
+		sourceColumn: planId
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Buckets = m
+		mode: import
+		source =
+				let
+				    Source = OData.Feed("https://graph.microsoft.com/v1.0/planner/plans/DbNO0cfWnEepr_MIZz_JoGUAFd0n/buckets", null, [Implementation="2.0"])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

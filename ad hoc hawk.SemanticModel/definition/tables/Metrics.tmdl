@@ -1,0 +1,213 @@
+table Metrics
+	lineageTag: 99a01001-9901-9901-9901-990199019901
+
+	measure '# Tasks (Ad Hoc)' = COUNTROWS('Ad Hoc Tasks')
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019902
+
+	measure '# Tasks (Execution)' = COUNTROWS('Execution Tasks')
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019903
+
+	measure '# Tasks Total' = [# Tasks (Ad Hoc)] + [# Tasks (Execution)]
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019904
+
+	measure '# Completed (Ad Hoc)' = CALCULATE(COUNTROWS('Ad Hoc Tasks'), 'Ad Hoc Tasks'[Is Completed] = TRUE())
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019905
+
+	measure '# Completed (Execution)' = CALCULATE(COUNTROWS('Execution Tasks'), 'Execution Tasks'[Is Completed] = TRUE())
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019906
+
+	measure '# Completed Total' = [# Completed (Ad Hoc)] + [# Completed (Execution)]
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019907
+
+	measure '# Open (Ad Hoc)' = [# Tasks (Ad Hoc)] - [# Completed (Ad Hoc)]
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019908
+
+	measure '# Open (Execution)' = [# Tasks (Execution)] - [# Completed (Execution)]
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019909
+
+	measure '# Open Total' = [# Open (Ad Hoc)] + [# Open (Execution)]
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-99019901990a
+
+	measure '# In Progress (Ad Hoc)' = CALCULATE(COUNTROWS('Ad Hoc Tasks'), 'Ad Hoc Tasks'[Status] = "In Progress")
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-99019901990b
+
+	measure '# In Progress (Execution)' = CALCULATE(COUNTROWS('Execution Tasks'), 'Execution Tasks'[Status] = "In Progress")
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-99019901990c
+
+	measure '# In Progress Total' = [# In Progress (Ad Hoc)] + [# In Progress (Execution)]
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-99019901990d
+
+	measure '# Not Started (Ad Hoc)' = CALCULATE(COUNTROWS('Ad Hoc Tasks'), 'Ad Hoc Tasks'[Status] = "Not Started")
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-99019901990e
+
+	measure '# Not Started (Execution)' = CALCULATE(COUNTROWS('Execution Tasks'), 'Execution Tasks'[Status] = "Not Started")
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-99019901990f
+
+	measure '# Not Started Total' = [# Not Started (Ad Hoc)] + [# Not Started (Execution)]
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019910
+
+	measure '# Overdue (Ad Hoc)' = CALCULATE(COUNTROWS('Ad Hoc Tasks'), 'Ad Hoc Tasks'[Is Overdue] = TRUE())
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019911
+
+	measure '# Overdue (Execution)' = CALCULATE(COUNTROWS('Execution Tasks'), 'Execution Tasks'[Is Overdue] = TRUE())
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019912
+
+	measure '# Overdue Total' = [# Overdue (Ad Hoc)] + [# Overdue (Execution)]
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019913
+
+	measure '# Blocked (Ad Hoc)' = CALCULATE(COUNTROWS('Ad Hoc Tasks'), 'Ad Hoc Tasks'[Is Blocked] = TRUE())
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019914
+
+	measure '# Blocked (Execution)' = CALCULATE(COUNTROWS('Execution Tasks'), 'Execution Tasks'[Is Blocked] = TRUE())
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019915
+
+	measure '# Blocked Total' = [# Blocked (Ad Hoc)] + [# Blocked (Execution)]
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019916
+
+	measure '# Due This Week (Ad Hoc)' = CALCULATE(COUNTROWS('Ad Hoc Tasks'), 'Ad Hoc Tasks'[Due Bucket] = "Due This Week")
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019917
+
+	measure '# Due This Week (Execution)' = CALCULATE(COUNTROWS('Execution Tasks'), 'Execution Tasks'[Due Bucket] = "Due This Week")
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019918
+
+	measure '# Due This Week Total' = [# Due This Week (Ad Hoc)] + [# Due This Week (Execution)]
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019919
+
+	measure '# No Due Date (Ad Hoc)' = CALCULATE(COUNTROWS('Ad Hoc Tasks'), ISBLANK('Ad Hoc Tasks'[Due Date]))
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-99019901991a
+
+	measure '# No Due Date (Execution)' = CALCULATE(COUNTROWS('Execution Tasks'), ISBLANK('Execution Tasks'[Due Date]))
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-99019901991b
+
+	measure '# No Due Date Total' = [# No Due Date (Ad Hoc)] + [# No Due Date (Execution)]
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-99019901991c
+
+	measure 'Avg % Complete (Ad Hoc)' = AVERAGE('Ad Hoc Tasks'[Percent Complete])
+		formatString: 0\%
+		lineageTag: 99a01001-9901-9901-9901-99019901991d
+
+	measure 'Avg % Complete (Execution)' = AVERAGE('Execution Tasks'[Percent Complete])
+		formatString: 0\%
+		lineageTag: 99a01001-9901-9901-9901-99019901991e
+
+	measure 'Completion Rate (Ad Hoc)' = DIVIDE([# Completed (Ad Hoc)], [# Tasks (Ad Hoc)])
+		formatString: 0\%
+		lineageTag: 99a01001-9901-9901-9901-99019901991f
+
+	measure 'Completion Rate (Execution)' = DIVIDE([# Completed (Execution)], [# Tasks (Execution)])
+		formatString: 0\%
+		lineageTag: 99a01001-9901-9901-9901-990199019920
+
+	measure 'Completion Rate Total' = DIVIDE([# Completed Total], [# Tasks Total])
+		formatString: 0\%
+		lineageTag: 99a01001-9901-9901-9901-990199019921
+
+	measure 'Avg Age (Days)' = AVERAGE('All Tasks'[Age (Days)])
+		formatString: 0
+		lineageTag: 99a01001-9901-9901-9901-990199019922
+
+	measure '# Stale (>30d & Open)' =
+			CALCULATE(COUNTROWS('Ad Hoc Tasks'), 'Ad Hoc Tasks'[Age (Days)] > 30, 'Ad Hoc Tasks'[Is Completed] = FALSE())
+			+
+			CALCULATE(COUNTROWS('Execution Tasks'), 'Execution Tasks'[Age (Days)] > 30, 'Execution Tasks'[Is Completed] = FALSE())
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019923
+
+	measure '% Overdue (Open)' =
+			VAR _open = [# Open Total]
+			RETURN DIVIDE([# Overdue Total], _open)
+		formatString: 0\%
+		lineageTag: 99a01001-9901-9901-9901-990199019924
+
+	measure '# Tasks' = COUNTROWS('All Tasks')
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019930
+
+	measure '# Open' = CALCULATE(COUNTROWS('All Tasks'), 'All Tasks'[Is Completed] = FALSE())
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019931
+
+	measure '# Completed' = CALCULATE(COUNTROWS('All Tasks'), 'All Tasks'[Is Completed] = TRUE())
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019932
+
+	measure '# In Progress' = CALCULATE(COUNTROWS('All Tasks'), 'All Tasks'[Status] = "In Progress")
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019933
+
+	measure '# Not Started' = CALCULATE(COUNTROWS('All Tasks'), 'All Tasks'[Status] = "Not Started")
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019934
+
+	measure '# Overdue' = CALCULATE(COUNTROWS('All Tasks'), 'All Tasks'[Is Overdue] = TRUE())
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019935
+
+	measure '# Blocked' = CALCULATE(COUNTROWS('All Tasks'), 'All Tasks'[Is Blocked] = TRUE())
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019936
+
+	measure '# Due This Week' = CALCULATE(COUNTROWS('All Tasks'), 'All Tasks'[Due Bucket] = "Due This Week")
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019937
+
+	measure '# No Due Date' = CALCULATE(COUNTROWS('All Tasks'), ISBLANK('All Tasks'[Due Date]))
+		formatString: #,0
+		lineageTag: 99a01001-9901-9901-9901-990199019938
+
+	measure 'Avg % Complete' = AVERAGE('All Tasks'[Percent Complete])
+		formatString: 0\%
+		lineageTag: 99a01001-9901-9901-9901-990199019939
+
+	measure 'Completion Rate' = DIVIDE([# Completed], [# Tasks])
+		formatString: 0\%
+		lineageTag: 99a01001-9901-9901-9901-99019901993a
+
+	measure 'Last Refresh' = NOW()
+		formatString: General Date
+		lineageTag: 99a01001-9901-9901-9901-990199019925
+
+	column _placeholder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 99a01001-9901-9901-9901-9901990199aa
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [_placeholder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrics = calculated
+		mode: import
+		source = ROW("_placeholder", 1)
+
+	annotation PBI_Id = 99a019019901990199019901990199b1
+
